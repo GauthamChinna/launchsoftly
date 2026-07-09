@@ -1,0 +1,59 @@
+{
+  "name": "@launchsoftly/js",
+  "version": "0.1.0",
+  "description": "LaunchSoftly feature-flag client SDK for browser, React Native and Node. Streams flags from the gateway and evaluates them locally and synchronously.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Gautham <gautham.soft@gmail.com>",
+  "homepage": "https://github.com/GauthamChinna/launchsoftly/tree/main/sdks/js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GauthamChinna/launchsoftly.git",
+    "directory": "sdks/js"
+  },
+  "bugs": {
+    "url": "https://github.com/GauthamChinna/launchsoftly/issues"
+  },
+  "keywords": [
+    "feature-flags",
+    "feature-toggle",
+    "feature-management",
+    "launchsoftly",
+    "ab-testing",
+    "sdk"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@launchsoftly/eval-core": "workspace:*",
+    "@launchsoftly/types": "workspace:*",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

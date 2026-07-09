@@ -1,0 +1,802 @@
+{
+  "_comment": "Canonical cross-language test vectors — generated from @launchsoftly/eval-core. Do not edit by hand; run gen:vectors.",
+  "murmur3": [
+    {
+      "input": "",
+      "hash": 0
+    },
+    {
+      "input": "0",
+      "hash": 3530670207
+    },
+    {
+      "input": "hello",
+      "hash": 613153351
+    },
+    {
+      "input": "The quick brown fox jumps over the lazy dog",
+      "hash": 776992547
+    },
+    {
+      "input": "user-1",
+      "hash": 4171401059
+    },
+    {
+      "input": "user-2",
+      "hash": 3734456267
+    },
+    {
+      "input": "f.user-1",
+      "hash": 1389552127
+    }
+  ],
+  "evaluations": [
+    {
+      "name": "flag off serves off variation",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": false,
+            "targets": [],
+            "rules": [],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "u1"
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variationIndex": 0,
+        "reasonKind": "OFF"
+      }
+    },
+    {
+      "name": "flag on fallthrough true",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [],
+            "fallthrough": {
+              "variation": 1
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "u1"
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variationIndex": 1,
+        "reasonKind": "FALLTHROUGH"
+      }
+    },
+    {
+      "name": "individual target beats fallthrough",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [
+              {
+                "variation": 1,
+                "keys": [
+                  "vip"
+                ]
+              }
+            ],
+            "rules": [],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "vip"
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variationIndex": 1,
+        "reasonKind": "TARGET_MATCH"
+      }
+    },
+    {
+      "name": "rule match on attribute",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [
+              {
+                "id": "r1",
+                "clauses": [
+                  {
+                    "attribute": "attributes.country",
+                    "op": "in",
+                    "values": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "serve": {
+                  "variation": 1
+                }
+              }
+            ],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "u",
+        "attributes": {
+          "country": "IN"
+        }
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variationIndex": 1,
+        "reasonKind": "RULE_MATCH"
+      }
+    },
+    {
+      "name": "rule not matched → fallthrough",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [
+              {
+                "id": "r1",
+                "clauses": [
+                  {
+                    "attribute": "attributes.country",
+                    "op": "in",
+                    "values": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "serve": {
+                  "variation": 1
+                }
+              }
+            ],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "u",
+        "attributes": {
+          "country": "US"
+        }
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variationIndex": 0,
+        "reasonKind": "FALLTHROUGH"
+      }
+    },
+    {
+      "name": "negated clause",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [
+              {
+                "id": "r1",
+                "clauses": [
+                  {
+                    "attribute": "attributes.country",
+                    "op": "in",
+                    "values": [
+                      "US"
+                    ],
+                    "negate": true
+                  }
+                ],
+                "serve": {
+                  "variation": 1
+                }
+              }
+            ],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "u",
+        "attributes": {
+          "country": "IN"
+        }
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variationIndex": 1,
+        "reasonKind": "RULE_MATCH"
+      }
+    },
+    {
+      "name": "segment match",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [
+              {
+                "id": "r1",
+                "clauses": [
+                  {
+                    "attribute": "",
+                    "op": "segmentMatch",
+                    "values": [
+                      "beta"
+                    ]
+                  }
+                ],
+                "serve": {
+                  "variation": 1
+                }
+              }
+            ],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {
+          "beta": {
+            "orgId": "o",
+            "projectId": "p",
+            "key": "beta",
+            "name": "beta",
+            "included": [
+              "u1"
+            ],
+            "excluded": [],
+            "rules": [],
+            "createdAt": "",
+            "updatedAt": ""
+          }
+        },
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "u1"
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variationIndex": 1,
+        "reasonKind": "RULE_MATCH"
+      }
+    },
+    {
+      "name": "rollout sticky bucket user-1",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [],
+            "fallthrough": {
+              "rollout": {
+                "buckets": [
+                  {
+                    "variation": 0,
+                    "weight": 50000
+                  },
+                  {
+                    "variation": 1,
+                    "weight": 50000
+                  }
+                ]
+              }
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "user-1"
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variationIndex": 0,
+        "reasonKind": "FALLTHROUGH"
+      }
+    },
+    {
+      "name": "rollout sticky bucket user-2",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [],
+            "fallthrough": {
+              "rollout": {
+                "buckets": [
+                  {
+                    "variation": 0,
+                    "weight": 50000
+                  },
+                  {
+                    "variation": 1,
+                    "weight": 50000
+                  }
+                ]
+              }
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "user-2"
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variationIndex": 0,
+        "reasonKind": "FALLTHROUGH"
+      }
+    },
+    {
+      "name": "multivariate string flag rule",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "theme": {
+            "key": "theme",
+            "kind": "string",
+            "variations": [
+              {
+                "value": "control",
+                "name": "control"
+              },
+              {
+                "value": "treatment",
+                "name": "treatment"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "theme": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "theme",
+            "on": true,
+            "targets": [],
+            "rules": [
+              {
+                "id": "r1",
+                "clauses": [
+                  {
+                    "attribute": "attributes.plan",
+                    "op": "in",
+                    "values": [
+                      "pro"
+                    ]
+                  }
+                ],
+                "serve": {
+                  "variation": 1
+                }
+              }
+            ],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "theme",
+      "context": {
+        "key": "u",
+        "attributes": {
+          "plan": "pro"
+        }
+      },
+      "defaultValue": "default",
+      "expected": {
+        "value": "treatment",
+        "variationIndex": 1,
+        "reasonKind": "RULE_MATCH"
+      }
+    },
+    {
+      "name": "missing flag returns default",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "does-not-exist",
+      "context": {
+        "key": "u"
+      },
+      "defaultValue": true,
+      "expected": {
+        "value": true,
+        "variationIndex": null,
+        "reasonKind": "ERROR"
+      }
+    },
+    {
+      "name": "numeric greaterThan clause",
+      "snapshot": {
+        "envId": "e",
+        "flags": {
+          "f": {
+            "key": "f",
+            "kind": "boolean",
+            "variations": [
+              {
+                "value": false,
+                "name": "off"
+              },
+              {
+                "value": true,
+                "name": "on"
+              }
+            ]
+          }
+        },
+        "configs": {
+          "f": {
+            "orgId": "o",
+            "projectId": "p",
+            "envId": "e",
+            "flagKey": "f",
+            "on": true,
+            "targets": [],
+            "rules": [
+              {
+                "id": "r1",
+                "clauses": [
+                  {
+                    "attribute": "attributes.age",
+                    "op": "greaterThan",
+                    "values": [
+                      18
+                    ]
+                  }
+                ],
+                "serve": {
+                  "variation": 1
+                }
+              }
+            ],
+            "fallthrough": {
+              "variation": 0
+            },
+            "offVariation": 0,
+            "version": 1,
+            "updatedAt": ""
+          }
+        },
+        "segments": {},
+        "version": 1
+      },
+      "flagKey": "f",
+      "context": {
+        "key": "u",
+        "attributes": {
+          "age": 21
+        }
+      },
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variationIndex": 1,
+        "reasonKind": "RULE_MATCH"
+      }
+    }
+  ]
+}

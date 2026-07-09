@@ -1,0 +1,22 @@
+{
+  "name": "launchsoftly",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LaunchSoftly — feature-flag & release-management platform (Ports & Adapters; Firestore now, AWS/Postgres later)",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "gateway": "pnpm --filter @launchsoftly/gateway dev",
+    "worker": "pnpm --filter @launchsoftly/gateway worker",
+    "demo": "firebase emulators:exec --only firestore --project demo-launchsoftly \"pnpm --filter @launchsoftly/demo start\"",
+    "emulator": "firebase emulators:start --only firestore,auth --project demo-launchsoftly"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.0.0"
+  }
+}

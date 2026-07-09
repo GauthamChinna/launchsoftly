@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Dark variant keys off the data-theme attribute (set by next-themes). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ *
+ * Design tokens — the single source of truth. No hardcoded colors in
+ * components; everything references these semantic variables. Both
+ * themes are defined here, so switching is a single attribute flip.
+ * ------------------------------------------------------------------ */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --overlay: #ffffff;
+  --text: #16181d;
+  --text-muted: #5b6472;
+  --text-subtle: #8a93a2;
+  --border: #e4e7ec;
+  --border-strong: #d3d8e0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-contrast: #ffffff;
+  --success: #15935a;
+  --success-bg: #e7f6ee;
+  --danger: #d5372f;
+  --danger-bg: #fbeae9;
+  --warning: #b6791f;
+  --warning-bg: #fbf1e0;
+  --info: #2563eb;
+  --info-bg: #e7effd;
+  --focus: #6366f1;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --shadow-lg: 0 8px 24px rgba(16, 24, 40, 0.12);
+  --radius: 10px;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0d10;
+  --surface: #16181d;
+  --surface-2: #1d2027;
+  --overlay: #1a1c22;
+  --text: #f2f4f7;
+  --text-muted: #98a2b3;
+  --text-subtle: #667085;
+  --border: #262a33;
+  --border-strong: #333945;
+  --primary: #7c73ff;
+  --primary-hover: #8f88ff;
+  --primary-contrast: #0c0d10;
+  --success: #3ddc91;
+  --success-bg: #10271d;
+  --danger: #ff6b63;
+  --danger-bg: #2a1513;
+  --warning: #e2b25a;
+  --warning-bg: #2a2113;
+  --info: #6aa3ff;
+  --info-bg: #12203a;
+  --focus: #8f88ff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Map semantic tokens into Tailwind's color/utility system. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-overlay: var(--overlay);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --radius-token: var(--radius);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent theme flash before hydration. */
+html:not([data-theme]) {
+  visibility: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

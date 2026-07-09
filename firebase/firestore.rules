@@ -1,0 +1,75 @@
+rules_version = '2';
+
+// Tenant isolation lives here, in Postgres-RLS spirit: a user may only touch
+// documents belonging to an org they are a member of. The gateway and SDK keys
+// bypass these rules by using the Admin SDK server-side; these rules govern the
+// dashboard's direct client access.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Is the caller a member of `orgId`?
+    function isMember(orgId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/members/$(orgId + '__' + request.auth.uid));
+    }
+
+    function memberRole(orgId) {
+      return get(/databases/$(database)/documents/members/$(orgId + '__' + request.auth.uid)).data.role;
+    }
+
+    function canWrite(orgId) {
+      return isMember(orgId) && memberRole(orgId) in ['owner', 'admin', 'writer'];
+    }
+
+    match /organizations/{orgId} {
+      allow read: if isMember(orgId);
+      allow write: if isMember(orgId) && memberRole(orgId) in ['owner', 'admin'];
+    }
+
+    match /members/{memberId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid
+        || (resource != null && isMember(resource.data.orgId));
+      allow write: if resource != null && isMember(resource.data.orgId)
+        && memberRole(resource.data.orgId) in ['owner', 'admin'];
+    }
+
+    // Tenant-scoped collections: every doc carries orgId.
+    match /projects/{id}      { allow read: if isMember(resource.data.orgId); allow write: if canWrite(request.resource.data.orgId); }
+    match /environments/{id}  { allow read: if isMember(resource.data.orgId); allow write: if canWrite(request.resource.data.orgId); }
+    match /flags/{id}         { allow read: if isMember(resource.data.orgId); allow write: if canWrite(request.resource.data.orgId); }
+    match /flagConfigs/{id}   { allow read: if isMember(resource.data.orgId); allow write: if canWrite(request.resource.data.orgId); }
+    match /segments/{id}      { allow read: if isMember(resource.data.orgId); allow write: if canWrite(request.resource.data.orgId); }
+    match /sdkKeys/{id}       { allow read: if isMember(resource.data.orgId); allow write: if canWrite(request.resource.data.orgId); }
+
+    // Invitations: only admins/owners of the org may read or manage them.
+    match /invitations/{id} {
+      allow read: if resource != null && isMember(resource.data.orgId)
+        && memberRole(resource.data.orgId) in ['owner', 'admin'];
+      allow write: if request.resource != null
+        && canWrite(request.resource.data.orgId)
+        && memberRole(request.resource.data.orgId) in ['owner', 'admin'];
+    }
+
+    // Flag insights: members may read; writes go through the server (Admin SDK).
+    match /flagInsights/{id} {
+      allow read: if resource != null && isMember(resource.data.orgId);
+      allow write: if false;
+    }
+
+    // Change requests: members may read; writes go through the server (Admin SDK).
+    match /changeRequests/{id} {
+      allow read: if resource != null && isMember(resource.data.orgId);
+      allow write: if false;
+    }
+
+    // Audit log is append-only and never client-writable.
+    match /auditLogs/{id} {
+      allow read: if resource != null && isMember(resource.data.orgId);
+      allow write: if false;
+    }
+  }
+}

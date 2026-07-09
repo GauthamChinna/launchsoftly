@@ -1,0 +1,16 @@
+name: launchsoftly
+description: >-
+  LaunchSoftly feature-flag client SDK for Dart and Flutter. Subscribes to the
+  gateway stream and evaluates flags locally, so lookups are synchronous.
+version: 0.1.0
+homepage: https://github.com/GauthamChinna/launchsoftly
+repository: https://github.com/GauthamChinna/launchsoftly
+issue_tracker: https://github.com/GauthamChinna/launchsoftly/issues
+topics:
+  - feature-flags
+  - feature-toggle
+  - launchsoftly
+  - sdk
+
+environment:
+  sdk: ^3.0.0

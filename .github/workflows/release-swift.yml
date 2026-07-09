@@ -1,0 +1,31 @@
+name: Release Swift SDK
+
+# Mirrors sdks/swift to the dedicated SwiftPM repo and tags it when a tag like
+# `swift-v0.1.0` is pushed. SwiftPM resolves packages from a repo root, so the
+# SDK is split out of this monorepo subdirectory into launchsoftly-swift.
+#
+# Required repository secrets:
+#   SWIFT_REPO_PAT  — a PAT (or fine-grained token) with push access to the
+#                     dedicated launchsoftly-swift repository.
+# Required repository variable:
+#   SWIFT_REPO_SLUG — e.g. "GauthamChinna/launchsoftly-swift"
+on:
+  push:
+    tags: ["swift-v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # subtree split needs full history
+      - name: Push split + tag to the dedicated repo
+        env:
+          SWIFT_REPO: https://x-access-token:${{ secrets.SWIFT_REPO_PAT }}@github.com/${{ vars.SWIFT_REPO_SLUG }}.git
+        run: |
+          VERSION="${GITHUB_REF_NAME#swift-v}"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          SWIFT_REPO="$SWIFT_REPO" scripts/release-swift.sh "$VERSION"

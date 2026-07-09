@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+.env
+.env.local
+.DS_Store
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.tsbuildinfo
+
+# Native SDK build artifacts
+sdks/swift/.build/
+sdks/dart/.dart_tool/
+sdks/dart/pubspec.lock
+sdks/kotlin/.gradle/
+sdks/kotlin/build/
+
+# Local Claude Code config (machine-specific paths)
+.claude/

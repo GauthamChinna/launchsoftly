@@ -1,0 +1,25 @@
+{
+  "name": "@launchsoftly/gateway",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/server.ts"
+  },
+  "scripts": {
+    "dev": "node --import tsx src/index.ts",
+    "worker": "node --import tsx src/worker.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@launchsoftly/adapters-firestore": "workspace:*",
+    "@launchsoftly/core": "workspace:*",
+    "@launchsoftly/types": "workspace:*",
+    "fastify": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
